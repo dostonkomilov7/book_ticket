@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stagepass — Find & Book Event Tickets</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <svg class="logo__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+          <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+        </svg>
+        <span class="logo__text">Stagepass</span>
+      </a>
+
+      <nav class="nav">
+        <a href="/src/pages/home" class="nav__link">Browse</a>
+        <a href="#how-it-works" class="nav__link">How it Works</a>
+        <a href="#faq" class="nav__link">FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="/src/pages/login" class="btn btn--ghost">Sign in</a>
+        <a href="/src/pages/register" class="btn btn--primary">Sign Up</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="events.html" class="mobile-nav__link">Browse</a>
+      <a href="#how-it-works" class="mobile-nav__link">How it Works</a>
+      <a href="#faq" class="mobile-nav__link">FAQ</a>
+      <div class="mobile-nav__actions">
+        <a href="/src/pages/login" class="btn btn--outline btn--full">Sign in</a>
+        <a href="/src/pages/register" class="btn btn--primary btn--full">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path>
+            </svg>
+            1,200+ live events this week
+          </span>
+          <h1 class="hero__title">
+            Your next <span class="text-gradient">unforgettable</span> night out
+          </h1>
+          <p class="hero__subtitle">
+            Discover concerts, festivals, and shows near you — and book your
+            tickets in seconds.
+          </p>
+
+          <form class="search-bar">
+            <div class="search-bar__field">
+              <svg class="search-bar__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" placeholder="Search artists, events, venues..." />
+            </div>
+            <div class="search-bar__field search-bar__field--location">
+              <svg class="search-bar__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <input type="text" placeholder="Tashkent" />
+            </div>
+            <button type="submit" class="btn btn--primary search-bar__btn">Search</button>
+          </form>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__number">1.2k+</span>
+              <span class="stat__label">Live Events</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number">500k+</span>
+              <span class="stat__label">Tickets Sold</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number">4.8</span>
+              <span class="stat__label">User Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="ticket-card">
+            <div class="ticket-card__top">
+              <span class="ticket-card__category">Concert</span>
+              <span class="ticket-card__date">SEP 14</span>
+            </div>
+            <h3 class="ticket-card__title">Northern Lights Festival</h3>
+            <p class="ticket-card__venue">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Olympic Stadium, Tashkent
+            </p>
+            <div class="ticket-card__perf" aria-hidden="true"></div>
+            <div class="ticket-card__bottom">
+              <div>
+                <span class="ticket-card__label">Price from</span>
+                <span class="ticket-card__price">$45</span>
+              </div>
+              <a href="#" class="btn btn--primary btn--sm">Book Now</a>
+            </div>
+          </div>
+
+          <div class="floating-chip floating-chip--1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            Instant e-ticket
+          </div>
+          <div class="floating-chip floating-chip--2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+            Secure checkout
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos -->
+    <section class="logos">
+      <div class="container">
+        <p class="logos__label">Trusted by teams at</p>
+        <div class="logos__row">
+          <span class="logo-chip">Nimbus</span>
+          <span class="logo-chip">Vertex</span>
+          <span class="logo-chip">Orbiton</span>
+          <span class="logo-chip">Cloudly</span>
+          <span class="logo-chip">Brightly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Browse</span>
+          <h2 class="section-title">Find events by category</h2>
+        </div>
+
+        <div class="categories__grid">
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span class="category-card__name">Concerts</span>
+          </a>
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 10s3-3 10-3 10 3 10 3-3 8-10 8-10-8-10-8z"></path>
+                <circle cx="12" cy="10" r="2"></circle>
+              </svg>
+            </span>
+            <span class="category-card__name">Theater</span>
+          </a>
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21V8l9-5 9 5v13"></path>
+                <path d="M9 21v-7h6v7"></path>
+                <line x1="3" y1="13" x2="21" y2="13"></line>
+              </svg>
+            </span>
+            <span class="category-card__name">Festivals</span>
+          </a>
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </span>
+            <span class="category-card__name">Sports</span>
+          </a>
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+              </svg>
+            </span>
+            <span class="category-card__name">Stand-up</span>
+          </a>
+          <a href="/src/pages/home" class="category-card">
+            <span class="category-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+            </span>
+            <span class="category-card__name">Exhibitions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Events -->
+    <section class="events" id="events">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-tag">Trending</span>
+            <h2 class="section-title">Featured events</h2>
+          </div>
+          <a href="/src/pages/home" class="btn btn--outline">
+            View all
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="events__grid">
+          <div class="event-card">
+            <div class="event-card__image event-card__image--1">
+              <span class="event-card__badge">Selling Fast</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__date">OCT 02 · 8:00 PM</span>
+              <h3 class="event-card__title">Echo Valley Live</h3>
+              <p class="event-card__venue">Crystal Hall, Tashkent</p>
+              <div class="event-card__footer">
+                <span class="event-card__price">from $30</span>
+                <a href="/src/pages/home" class="btn btn--outline btn--sm">Buy Ticket</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-card__image event-card__image--2">
+              <span class="event-card__badge">New</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__date">OCT 09 · 7:00 PM</span>
+              <h3 class="event-card__title">Jazz Under Stars</h3>
+              <p class="event-card__venue">Riverside Amphitheater</p>
+              <div class="event-card__footer">
+                <span class="event-card__price">from $22</span>
+                <a href="/src/pages/home" class="btn btn--outline btn--sm">Buy Ticket</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-card__image event-card__image--3">
+              <span class="event-card__badge">Popular</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__date">OCT 18 · 6:30 PM</span>
+              <h3 class="event-card__title">Comedy Night Live</h3>
+              <p class="event-card__venue">The Loft Theater</p>
+              <div class="event-card__footer">
+                <span class="event-card__price">from $15</span>
+                <a href="/src/pages/home" class="btn btn--outline btn--sm">Buy Ticket</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-card__image event-card__image--4">
+              <span class="event-card__badge">Selling Fast</span>
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__date">NOV 01 · 9:00 PM</span>
+              <h3 class="event-card__title">Electric Pulse Festival</h3>
+              <p class="event-card__venue">Olympic Stadium</p>
+              <div class="event-card__footer">
+                <span class="event-card__price">from $55</span>
+                <a href="/src/pages/home" class="btn btn--outline btn--sm">Buy Ticket</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">How it Works</span>
+          <h2 class="section-title">Booking made simple</h2>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="step__title">Find your event</h3>
+            <p class="step__text">Search by artist, venue, or category to find what you love.</p>
+          </div>
+          <div class="step">
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="step__title">Pick your seats</h3>
+            <p class="step__text">Choose from interactive seat maps or general admission.</p>
+          </div>
+          <div class="step">
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+              </svg>
+            </div>
+            <h3 class="step__title">Get instant tickets</h3>
+            <p class="step__text">Pay securely and receive your e-ticket right away.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title">Questions, answered</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-item__question" type="button">
+              How do I receive my tickets?
+              <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-item__answer">
+              <p>Your e-ticket is delivered instantly by email and is also available in your Stagepass account, ready to scan at the door.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__question" type="button">
+              Can I get a refund if an event is cancelled?
+              <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-item__answer">
+              <p>Yes. If an event is cancelled or rescheduled, you'll automatically receive a full refund or the option to transfer to the new date.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__question" type="button">
+              Is it safe to buy tickets through Stagepass?
+              <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-item__answer">
+              <p>Every transaction is encrypted and processed through secure payment partners, and all tickets are verified directly with event organizers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-item__question" type="button">
+              Can I sell tickets I can no longer use?
+              <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-item__answer">
+              <p>Yes, our secure resale feature lets you list tickets at face value so another fan can grab them safely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <!-- <section class="cta">
+      <div class="container cta__inner">
+        <h2 class="cta__title">Never miss a show again</h2>
+        <p class="cta__subtitle">Sign up for alerts when your favorite artists announce tickets.</p>
+        <div class="cta__form">
+          <input type="email" placeholder="Enter your email" class="cta__input" />
+          <button class="btn btn--primary">Notify Me</button>
+        </div>
+      </div>
+    </section> -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">
+          <svg class="logo__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+            <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+          </svg>
+          <span class="logo__text">Stagepass</span>
+        </a>
+        <p class="footer__tagline">Every show. One pass.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="footer__social">
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="X / Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h3l-7.5 8.5L22 22h-6.5l-5-6.5L4 22H1l8-9L2 2h6.5l4.5 6L18 2z"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <p class="footer__copy">© 2026 Stagepass. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./script.ts" type="module"></script>
+</body>
+</html>

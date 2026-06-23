@@ -1,0 +1,66 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  full_name  String    @db.VarChar()
+  age        Int?      @db.SmallInt
+  phone      String    @unique @db.VarChar()
+  email      String    @unique @db.VarChar()
+  password   String?   @db.VarChar()
+  google_id  String?   @db.VarChar()
+  role       String    @db.VarChar()
+  status     String    @db.VarChar()
+  created_at DateTime  @default(now()) @db.Timestamp()
+  updated_at DateTime  @updatedAt @db.Timestamp()
+  bookings   Booking[]
+
+  @@map("users")
+}
+
+model Category {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique @db.VarChar()
+  created_at DateTime @default(now()) @db.Timestamp()
+  updated_at DateTime @updatedAt @db.Timestamp()
+  events     Event[]
+
+  @@map("categories")
+}
+
+model Event {
+  id                Int       @id @default(autoincrement())
+  title             String    @db.VarChar()
+  description       String?   @db.VarChar()
+  location          String    @db.VarChar()
+  event_date        String    @db.VarChar()
+  ticket_price      Int       @db.Integer
+  available_tickets Int       @db.Integer
+  poster            String?   @db.VarChar()
+  category_id       Int       @db.SmallInt
+  category          Category  @relation(fields: [category_id], references: [id])
+  booking           Booking[]
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  @@map("events")
+}
+
+model Booking {
+  id          Int   @id @default(autoincrement())
+  quantity    Int   @db.Integer
+  total_price Int   @db.Integer
+  user        User  @relation(fields: [user_id], references: [id])
+  user_id     Int   @db.SmallInt
+  event       Event @relation(fields: [event_id], references: [id])
+  event_id    Int   @db.SmallInt
+
+  @@map("bookings")
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Stagepass</title>
+  <link rel="stylesheet" href="../styles/admin-dashboard.style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__top">
+        <a href="index.html" class="logo">
+          <svg class="logo__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+            <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+          </svg>
+          <span class="logo__text">Stagepass</span>
+        </a>
+        <button class="sidebar__collapse" id="sidebarCollapse" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <span class="sidebar__label">Main</span>
+        <button class="nav-item nav-item--active" data-view="dashboard" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="events" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+          </svg>
+          <span>Events</span>
+        </button>
+
+        <span class="sidebar__label">Account</span>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__bottom">
+        <button class="nav-item nav-item--logout" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile overlay for sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main content -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="topbar__menu" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <h1 class="topbar__title" id="pageTitle">Dashboard</h1>
+
+        <div class="topbar__actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <svg class="icon icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <!-- ===================== Dashboard view ===================== -->
+      <section class="view view--active" id="view-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card__icon kpi-card__icon--coral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+              </svg>
+            </div>
+            <span class="kpi-card__label">Total Events</span>
+            <span class="kpi-card__value" id="kpiTotalEvents">—</span>
+            <span class="kpi-card__delta kpi-card__delta--up">+3 this month</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card__icon kpi-card__icon--blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <span class="kpi-card__label">Tickets Sold</span>
+            <span class="kpi-card__value" id="kpiTicketsSold">—</span>
+            <span class="kpi-card__delta kpi-card__delta--up">+12% vs last week</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card__icon kpi-card__icon--green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <span class="kpi-card__label">Revenue</span>
+            <span class="kpi-card__value" id="kpiRevenue">—</span>
+            <span class="kpi-card__delta kpi-card__delta--up">+8.4% vs last month</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card__icon kpi-card__icon--amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <span class="kpi-card__label">Low Stock Events</span>
+            <span class="kpi-card__value" id="kpiLowStock">—</span>
+            <span class="kpi-card__delta">≤20 tickets left</span>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Upcoming Events</h2>
+              <button class="btn btn--ghost btn--sm" data-nav="events">View all</button>
+            </div>
+            <div class="panel__body" id="upcomingEventsList">
+              <!-- injected by TS -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Events by Category</h2>
+            </div>
+            <div class="panel__body" id="categoryBreakdown">
+              <!-- injected by TS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Events view ===================== -->
+      <section class="view" id="view-events">
+        <div class="toolbar">
+          <div class="search-field">
+            <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="eventSearchInput" class="search-field__input" placeholder="Search events..." autocomplete="off" />
+          </div>
+
+          <select id="categoryFilterSelect" class="select-field">
+            <option value="all">All categories</option>
+          </select>
+
+          <button class="btn btn--primary" id="addEventBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Event
+          </button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Price</th>
+                  <th>Tickets</th>
+                  <th class="data-table__actions-head">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTableBody">
+                <!-- injected by TS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-empty hidden" id="tableEmptyState">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <p>No events match your search.</p>
+          </div>
+
+          <div class="table-loading" id="tableLoadingState">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading events...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Settings view (placeholder) ===================== -->
+      <section class="view" id="view-settings">
+        <div class="panel">
+          <div class="panel__head"><h2>Settings</h2></div>
+          <div class="panel__body">
+            <p class="muted-text">Account settings go here.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Add/Edit Event modal -->
+  <div class="modal-overlay hidden" id="eventModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modal__head">
+        <h2 class="modal__title" id="eventModalTitle">Add Event</h2>
+        <button class="modal__close" id="eventModalClose" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="eventForm" class="modal__form" novalidate>
+        <input type="hidden" id="eventId" />
+
+        <div class="form-group">
+          <label for="eventTitle" class="form-label">Title</label>
+          <input type="text" id="eventTitle" class="form-input" placeholder="Northern Lights Festival" required />
+          <span class="form-error" id="eventTitleError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="eventDescription" class="form-label">Description</label>
+          <textarea id="eventDescription" class="form-input form-textarea" rows="3" placeholder="Short description of the event" required></textarea>
+          <span class="form-error" id="eventDescriptionError"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eventLocation" class="form-label">Location</label>
+            <input type="text" id="eventLocation" class="form-input" placeholder="Olympic Stadium, Tashkent" required />
+            <span class="form-error" id="eventLocationError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="eventCategory" class="form-label">Category</label>
+            <select id="eventCategory" class="form-input" required>
+              <option value="" disabled selected>Select Category</option>
+            </select>
+            <span class="form-error" id="eventCategoryError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eventDate" class="form-label">Event date</label>
+            <input type="date" id="eventDate" class="form-input" required />
+            <span class="form-error" id="eventDateError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="eventPrice" class="form-label">Ticket price ($)</label>
+            <input type="number" id="eventPrice" class="form-input" min="0" step="1" placeholder="45" required />
+            <span class="form-error" id="eventPriceError"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="eventTickets" class="form-label">Available tickets</label>
+          <input type="number" id="eventTickets" class="form-input" min="0" step="1" placeholder="500" required />
+          <span class="form-error" id="eventTicketsError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="eventPoster" class="form-label">Poster URL <span class="form-label--optional">(optional)</span></label>
+          <input type="url" id="eventPoster" class="form-input" placeholder="https://..." />
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="eventCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="eventSaveBtn">
+            <span class="btn-label">Save Event</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div class="modal-overlay hidden" id="deleteModalOverlay">
+    <div class="modal modal--sm" role="alertdialog" aria-modal="true">
+      <div class="modal__body-sm">
+        <div class="modal__warn-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h3>Delete this event?</h3>
+        <p id="deleteEventName" class="muted-text"></p>
+        <div class="modal__footer modal__footer--center">
+          <button type="button" class="btn btn--outline" id="deleteCancelBtn">Cancel</button>
+          <button type="button" class="btn btn--danger" id="deleteConfirmBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="../ts/admin-dashboard.ts" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — Stagepass</title>
+  <link rel="stylesheet" href="../styles/my-bookings.style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <svg class="logo__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+          <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+        </svg>
+        <span class="logo__text">Stagepass</span>
+      </a>
+
+      <nav class="nav">
+        <a href="events.html" class="nav__link">Browse</a>
+        <a href="my-bookings.html" class="nav__link nav__link--active">My Bookings</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <span class="section-tag">Account</span>
+        <h1 class="page-title">My Bookings</h1>
+        <p class="page-subtitle">All your tickets, past and upcoming, in one place.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="toolbar">
+        <div class="search-field">
+          <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-field__input" placeholder="Search by event or venue..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Bookings list -->
+      <div class="bookings-list" id="bookingsList">
+        <!-- injected by TS -->
+      </div>
+
+      <!-- Loading state -->
+      <div class="state state--loading" id="loadingState">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading your bookings...</p>
+      </div>
+
+      <!-- Empty state -->
+      <div class="state state--empty hidden" id="emptyState">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9a3 3 0 1 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 1 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path>
+        </svg>
+        <h3>No bookings yet</h3>
+        <p>When you book a ticket, it'll show up here.</p>
+        <a href="events.html" class="btn btn--primary">Browse events</a>
+      </div>
+
+      <!-- No search results state -->
+      <div class="state state--empty hidden" id="noResultsState">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3>No matches found</h3>
+        <p>Try a different search term.</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="state state--error hidden" id="errorState">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <h3>Couldn't load your bookings</h3>
+        <p id="errorMessage">Something went wrong. Please try again.</p>
+        <button class="btn btn--outline" id="retryBtn">Retry</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Booking detail / e-ticket modal -->
+  <div class="modal-overlay hidden" id="ticketModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+      <button class="modal__close" id="ticketModalClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="ticket-visual">
+        <div class="ticket-visual__main">
+          <span class="ticket-visual__status" id="ticketStatus"></span>
+          <h2 class="ticket-visual__title" id="ticketModalTitle"></h2>
+          <p class="ticket-visual__venue" id="ticketVenue"></p>
+
+          <div class="ticket-visual__meta">
+            <div class="ticket-visual__meta-item">
+              <span class="ticket-visual__meta-label">Date</span>
+              <span class="ticket-visual__meta-value" id="ticketDate"></span>
+            </div>
+            <div class="ticket-visual__meta-item">
+              <span class="ticket-visual__meta-label">Quantity</span>
+              <span class="ticket-visual__meta-value" id="ticketQuantity"></span>
+            </div>
+            <div class="ticket-visual__meta-item">
+              <span class="ticket-visual__meta-label">Total Paid</span>
+              <span class="ticket-visual__meta-value" id="ticketTotal"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-visual__perf" aria-hidden="true"></div>
+
+        <div class="ticket-visual__stub">
+          <span class="ticket-visual__rotated">STAGEPASS</span>
+          <div class="ticket-visual__barcode" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__body">
+        <div class="ref-row">
+          <span>Booking reference</span>
+          <strong id="ticketRef"></strong>
+        </div>
+        <button class="btn btn--outline btn--full" id="ticketDownloadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download e-ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="../ts/my-bookings.ts" type="module"></script>
+</body>
+</html>
